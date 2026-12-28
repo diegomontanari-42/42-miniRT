@@ -66,6 +66,21 @@ pl 0,-10,0   0,1,0     255,0,225               plane: point, normal, color
 cy 50,0,20.6 0,0,1  14.2  21.42  10,0,255      cylinder: center, axis, diameter, height, color
 ```
 
+Quick reference: the order of the fields on each line.
+
+| Line | 1st | 2nd | 3rd | 4th | 5th |
+| --- | --- | --- | --- | --- | --- |
+| `A` ambient light | ratio 0 to 1 | color | | | |
+| `C` camera | position | direction | FOV 0 to 180 | | |
+| `L` light | position | brightness 0 to 1 | color | | |
+| `sp` sphere | center | diameter | color | | |
+| `pl` plane | a point of it | normal | color | | |
+| `cy` cylinder | center | axis | diameter | height | color |
+
+With more objects, write one line for each object: two spheres and two
+cylinders are four lines. The order of the lines does not matter: in front
+you see the object closest to the camera, not the one written first.
+
 ## Resources
 
 - *Ray Tracing in One Weekend*, Peter Shirley:
