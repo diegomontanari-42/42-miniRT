@@ -6,7 +6,7 @@
 /*   By: dmontana <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/03 16:34:44 by dmontana          #+#    #+#             */
-/*   Updated: 2026/12/28 17:27:47 by dmontana         ###   ########.fr       */
+/*   Updated: 2026/12/28 18:20:15 by dmontana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,9 @@
 ** 2. Aim it at the light, normalized.
 ** 3. Only objects closer than the light count: an object behind the
 **    light does not cast a shadow. So hit.t starts at that distance
-**    instead of INFINITY, and the contract does the rest.
+**    instead of INFINITY, and the contract does the rest. We stop a tiny
+**    bit before the light: if the light lies exactly on a surface, that
+**    surface must not hide it (rounding errors would draw black dots).
 */
 bool	in_shadow(t_scene *scene, t_hit *hit)
 {
@@ -34,5 +36,6 @@ bool	in_shadow(t_scene *scene, t_hit *hit)
 	if (blocker.t <= EPSILON)
 		return (false);
 	shadow.dir = vec_scale(to_light, 1.0 / blocker.t);
+	blocker.t -= EPSILON;
 	return (hit_scene(scene, shadow, &blocker));
 }
