@@ -6,7 +6,7 @@
 /*   By: dmontana <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/02/26 14:28:36 by dmontana          #+#    #+#             */
-/*   Updated: 2025/02/26 14:28:39 by dmontana         ###   ########.fr       */
+/*   Updated: 2026/12/28 19:31:00 by dmontana         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,14 +41,13 @@ int	ft_printf(const char *s, ...)
 	va_start(args, s);
 	while (*s)
 	{
-		if (*s == '%')
+		if (*s == '%' && s[1])
 		{
 			s++;
-			if (*s)
-				ft_specifiers(*s, &count, args);
-			else
-				ft_print_char(*s, &count);
+			ft_specifiers(*s, &count, args);
 		}
+		else
+			ft_print_char(*s, &count);
 		s++;
 	}
 	va_end(args);

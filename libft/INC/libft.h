@@ -51,6 +51,7 @@ void	*ft_memmove(void *str1, const void *str2, size_t n);
 void	*ft_memchr(const void *str, int c, size_t n);
 void	*ft_memset(void *b, int c, size_t len);
 int		ft_memcmp(const void *str1, const void *str2, size_t n);
+int		ft_printf(const char *s, ...);
 void	ft_putchar_fd(char c, int fd);
 void	ft_putendl_fd(char *s, int fd);
 void	ft_putnbr_fd(int n, int fd);
