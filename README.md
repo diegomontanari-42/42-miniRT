@@ -51,6 +51,7 @@ Useful scenes in `scenes/`:
 | `piano.rt` | a plane with the shadow of a sphere |
 | `ombre.rt` | sphere, cylinder and floor: hard shadow on the floor |
 | `subject.rt` | the example of the subject (the camera looks along z) |
+| `eval/*.rt` | one scene for each point of the evaluation |
 | `errors/*.rt` | broken files: each one must print `Error` |
 
 Scene file format (one element per line, any order, `A`, `C` and `L` only
