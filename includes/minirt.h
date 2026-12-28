@@ -1,3 +1,15 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   minirt.h                                           :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: dmontana <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/12 20:09:28 by dmontana          #+#    #+#             */
+/*   Updated: 2026/12/28 17:27:47 by dmontana         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #ifndef MINIRT_H
 # define MINIRT_H
 
@@ -141,12 +153,6 @@ t_vec3		rgb(int r, int g, int b);
 t_object	*object_new(t_obj_type type, t_vec3 pos, t_vec3 dir, t_vec3 color);
 void		scene_add_object(t_scene *scene, t_object *obj);
 void		scene_free(t_scene *scene);
-
-/* Hardcoded scene of subject page 11, used to check the parser */
-bool		init_test_scene(t_scene *scene);
-
-/* Debug output of a whole scene: print_scene.c */
-void		print_scene(t_scene *scene);
 
 /* Closest hit over the whole scene: hit_scene.c */
 bool		hit_scene(t_scene *scene, t_ray ray, t_hit *hit);

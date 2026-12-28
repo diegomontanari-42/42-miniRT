@@ -33,32 +33,18 @@ SRCS 		= src/main.c \
 			  src/render/camera.c \
 			  src/render/light.c \
 			  src/render/render.c \
-			  src/scene/print_scene.c \
 			  src/scene/scene_utils.c \
-			  src/scene/test_scene.c \
 			  src/utils/ft_atof.c \
 			  src/vec3/vec3_basic.c \
 			  src/vec3/vec3_utils.c \
 			  src/window/hooks.c \
 			  src/window/window.c
 
-TEST_SRCS 	= tests/test_cylinder.c \
-			  tests/test_hit_scene.c \
-			  tests/test_light.c \
-			  tests/test_plane.c \
-			  tests/test_shadow.c \
-			  tests/test_scene.c \
-			  tests/test_sphere.c \
-			  tests/test_vec3.c 
-
 OBJ_DIR 	= objs
 OBJS 		= $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
 
 #--SCENE FILE
 SCENE 		= scenes/demo.rt
-
-#--TESTS
-TESTS_DIR 	= tests
 
 all: $(NAME)
 

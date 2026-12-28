@@ -65,12 +65,6 @@ pl 0,-10,0   0,1,0     255,0,225               plane: point, normal, color
 cy 50,0,20.6 0,0,1  14.2  21.42  10,0,255      cylinder: center, axis, diameter, height, color
 ```
 
-Tests: `./tests/run_tests.sh` builds the project, runs the unit tests in
-`tests/` (vectors, sphere, plane, cylinder, closest hit, shadows, light),
-checks that every file in `scenes/errors/` is rejected with `Error`, opens
-the valid scenes (when a display is available) and runs valgrind on the
-error paths.
-
 ## Resources
 
 - *Ray Tracing in One Weekend*, Peter Shirley:
@@ -93,9 +87,9 @@ We used Claude (Anthropic) as a tutor and pair programmer:
   with worked numeric examples, which we wrote down in our study notes.
 - **Code:** Claude wrote first versions of parts of the code (the `.rt`
   parser, the cylinder intersection with caps, `hit_scene`, `in_shadow`,
-  the lighting in `render/light.c`, `hit_plane`) and of the unit tests in
-  `tests/`. Every function was then read, tested and explained by us, and
-  we can explain each line during the evaluation.
+  the lighting in `render/light.c`, `hit_plane`) and of the unit tests
+  used during development. Every function was then read, tested and
+  explained by us, and we can explain each line during the evaluation.
 - **Review:** checking the Norm, finding leaks with valgrind and merging
   our two branches.
 
